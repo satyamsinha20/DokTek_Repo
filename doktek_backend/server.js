@@ -18,15 +18,45 @@ connectDB();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const FRONTEND_URL = process.env.FRONTEND_URL || "*";
 
-// Middleware
-app.use(
-  cors({
-    origin: FRONTEND_URL === "*" ? "*" : [FRONTEND_URL, "http://localhost:3000"],
-    methods: ["GET", "POST"],
-  })
-);
+// Allowed Origins Whitelist
+const allowedOrigins = [
+  "https://www.doktek.in",
+  "https://doktek.in",
+  "http://localhost:3000",
+];
+
+// Add custom FRONTEND_URL from env if set
+if (process.env.FRONTEND_URL && process.env.FRONTEND_URL !== "*") {
+  const envUrl = process.env.FRONTEND_URL.replace(/\/$/, ""); // remove trailing slash
+  if (!allowedOrigins.includes(envUrl)) {
+    allowedOrigins.push(envUrl);
+  }
+}
+
+// Strict CORS Middleware
+const corsOptions = {
+  origin: function (origin, callback) {
+    // Allow requests with no origin (e.g. mobile apps, curl, server-to-server)
+    if (!origin) return callback(null, true);
+    
+    // Normalize incoming origin (remove trailing slash)
+    const normalizedOrigin = origin.replace(/\/$/, "");
+    if (allowedOrigins.includes(normalizedOrigin) || process.env.FRONTEND_URL === "*") {
+      callback(null, true);
+    } else {
+      console.warn(`⚠️ Blocked by CORS: ${origin}`);
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+  optionsSuccessStatus: 200,
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions)); // Handle all preflight requests
 app.use(express.json());
 
 // In-Memory Backup Cache for fast lookups
