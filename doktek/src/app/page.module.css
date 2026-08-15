@@ -1,0 +1,815 @@
+/* ========================================
+   page.module.css — Doktek Home Page
+   ======================================== */
+
+/* ----- Layout ----- */
+.main {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ----- Shared Section Eyebrow ----- */
+.sectionEyebrow {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-3);
+}
+
+/* ──────────────────────────────────────
+   NAVBAR
+────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 0 !important;
+  /* No transform, no will-change — prevents stacking context issues */
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 var(--space-8);
+}
+
+.navLogo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logoImg {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.logoImgFooter {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navLinks {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.navLinks a {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.01em;
+  transition: color var(--transition-fast);
+  position: relative;
+  text-decoration: none;
+}
+
+.navLinks a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+.navLinks a:hover { color: var(--color-primary); }
+.navLinks a:hover::after { width: 100%; }
+
+.navActions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ──────────────────────────────────────
+   HERO
+────────────────────────────────────── */
+.heroSection {
+  width: 100%;
+}
+
+.hero {
+  text-align: center;
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
+}
+
+.eyebrow {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-5);
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 5.5vw, 3.75rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.heroSub {
+  max-width: 600px;
+  margin: 0 auto var(--space-8);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.heroActions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-16);
+}
+
+/* Stats */
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.statCard {
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.statValue {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ──────────────────────────────────────
+   ABOUT
+────────────────────────────────────── */
+.about {
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.about .container,
+.aboutInner {
+  /* using section padding from global */
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: var(--space-16);
+  align-items: start;
+  padding: var(--space-20) 0;
+}
+
+.aboutLeft {}
+
+.aboutLeft h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+}
+
+.aboutRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+}
+
+.aboutRight p {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: 1.85;
+}
+
+/* ──────────────────────────────────────
+   SERVICES
+────────────────────────────────────── */
+.services {
+  padding: var(--space-20) 0;
+}
+
+.services h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-12);
+  line-height: 1.2;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.serviceCard {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  height: 100%;
+  transform: none !important;
+  transition: box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+.serviceCard:hover {
+  transform: none !important;
+}
+
+.serviceIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.serviceTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.serviceDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  flex: 1;
+}
+
+/* ──────────────────────────────────────
+   WHY DOKTEK
+────────────────────────────────────── */
+.why {
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: var(--space-20) 0;
+}
+
+.whyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.whyLeft h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+}
+
+.whyRight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.whyCard {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: 1.5rem 1.75rem;
+  transform: none !important;
+  transition: box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+.whyCard:hover { transform: none !important; }
+
+.whyDot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  margin-top: 7px;
+}
+
+.whyTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.whyDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+/* ──────────────────────────────────────
+   PROCESS
+────────────────────────────────────── */
+.process {
+  padding: var(--space-20) 0;
+}
+
+.process h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+
+/* 4 col first row, 3 col second row centred */
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.processCard {
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  transform: none !important;
+  transition: box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+.processCard:hover { transform: none !important; }
+
+.processNum {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+}
+
+.processTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.processDesc {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  flex: 1;
+}
+
+/* Last 3 cards span full row together */
+.processGrid > :nth-child(5) { grid-column: 1; }
+.processGrid > :nth-child(6) { grid-column: 2; }
+.processGrid > :nth-child(7) { grid-column: 3; }
+
+/* ──────────────────────────────────────
+   OUR WORK
+────────────────────────────────────── */
+.work {
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: var(--space-20) 0;
+}
+
+.work h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-10);
+}
+
+.workPlaceholder {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-10);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  transform: none !important;
+}
+
+.workPlaceholder:hover { transform: none !important; }
+
+.workIcon {
+  font-size: 2.25rem;
+  margin-bottom: var(--space-2);
+  line-height: 1;
+}
+
+.workText {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+.workSub {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ──────────────────────────────────────
+   CONTACT
+────────────────────────────────────── */
+.contact {
+  padding: var(--space-20) 0;
+  background: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+/* Left col */
+.contactLeft {
+  padding-top: var(--space-4);
+}
+
+.contactHeading {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-text-primary);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.contactSub {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  line-height: 1.85;
+  margin-bottom: var(--space-8);
+}
+
+.contactCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  text-decoration: none;
+  transition: box-shadow var(--transition-normal), background var(--transition-normal);
+}
+
+.contactCard:hover {
+  text-decoration: none;
+}
+
+.contactCardIcon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.contactCardLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.contactCardValue {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  word-break: break-all;
+}
+
+/* Right col — Form */
+.contactForm {
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  /* Stronger glass on form */
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+.formHeading {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.02em;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.formLabel {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.formInput {
+  padding: 0.75rem 1rem !important;
+  border-radius: var(--radius-md) !important;
+  font-size: var(--font-size-sm) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1.5px solid rgba(0, 123, 255, 0.15) !important;
+  color: var(--color-text-primary) !important;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast) !important;
+}
+
+.formInput:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.12) !important;
+  outline: none;
+}
+
+.formInput::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+.formSelect {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a6fa5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 1rem center !important;
+  padding-right: 2.5rem !important;
+}
+
+.formTextarea {
+  resize: vertical;
+  min-height: 130px;
+  font-family: var(--font-family) !important;
+}
+
+.formSubmit {
+  width: 100%;
+  padding: 0.9rem 2rem !important;
+  font-size: var(--font-size-md) !important;
+  margin-top: var(--space-2);
+  letter-spacing: 0.02em;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .contactLeft { padding-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .formRow { grid-template-columns: 1fr; }
+  .contactForm { padding: 1.75rem 1.25rem; }
+}
+
+
+/* ──────────────────────────────────────
+   FOOTER
+────────────────────────────────────── */
+.footer {
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--space-10);
+  padding: var(--space-16) 0 var(--space-10);
+}
+
+.footerBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.footerTagline {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-relaxed);
+  max-width: 240px;
+}
+
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footerColTitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.footerList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footerList a {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.footerList a:hover { color: var(--color-primary); }
+
+.footerAddr {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.socialRow {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.socialRow a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 123, 255, 0.07);
+  border: 1px solid var(--color-border-soft);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  text-decoration: none;
+}
+
+.socialRow a:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.footerBottom {
+  border-top: 1px solid var(--color-border-soft);
+  padding: var(--space-5) 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ──────────────────────────────────────
+   RESPONSIVE
+────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .processGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .processGrid > :nth-child(5) { grid-column: auto; }
+  .processGrid > :nth-child(6) { grid-column: auto; }
+  .processGrid > :nth-child(7) { grid-column: auto; }
+
+  .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 900px) {
+  .aboutGrid,
+  .whyGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .aboutRight { padding-top: 0; }
+
+  .statsRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .processGrid > :nth-child(5) { grid-column: auto; }
+  .processGrid > :nth-child(6) { grid-column: auto; }
+  .processGrid > :nth-child(7) { grid-column: auto; }
+}
+
+@media (max-width: 768px) {
+  .navLinks { display: none; }
+  .navInner { padding: 0 var(--space-4); }
+
+  .servicesGrid { grid-template-columns: 1fr; }
+
+  .ctaBox { padding: var(--space-10) var(--space-6); }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding: var(--space-10) 0 var(--space-8);
+  }
+
+  .workPlaceholder { padding: var(--space-8) var(--space-5); }
+
+  .aboutGrid { padding: var(--space-12) 0; }
+}
+
+@media (max-width: 480px) {
+  .statsRow { grid-template-columns: repeat(2, 1fr); }
+  .processGrid { grid-template-columns: 1fr; }
+  .processGrid > :nth-child(5) { grid-column: auto; }
+  .processGrid > :nth-child(6) { grid-column: auto; }
+  .processGrid > :nth-child(7) { grid-column: auto; }
+}

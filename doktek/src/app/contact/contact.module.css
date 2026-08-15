@@ -1,0 +1,559 @@
+.contactPage {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.contactHero {
+  padding: 5rem 0 2.5rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contactHero::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 123, 255, 0.08) 0%, rgba(255, 152, 0, 0.06) 50%, transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.contactLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange-main);
+  background: var(--orange-subtle);
+  border: 1px solid rgba(255, 152, 0, 0.25);
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
+}
+
+.contactDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--orange-main);
+  flex-shrink: 0;
+}
+
+.contactHeading {
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--blue-navy);
+  margin-bottom: 1rem;
+}
+
+.contactHeading span {
+  color: var(--blue-electric);
+}
+
+.contactSub {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* Main Split Grid */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin: 2rem auto 5.5rem auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Left Side Info ── */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.infoCard {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 2rem 1.75rem;
+  box-shadow: var(--glass-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.infoHeading {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--blue-navy);
+  letter-spacing: -0.015em;
+}
+
+.contactChannels {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.channelItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 123, 255, 0.12);
+  border-radius: 14px;
+  transition: var(--ease-smooth);
+  text-decoration: none;
+}
+
+.channelItem:hover {
+  background: #ffffff;
+  border-color: var(--blue-electric);
+  transform: translateY(-2px);
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.channelIconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconBlue {
+  background: var(--blue-subtle);
+  color: var(--blue-electric);
+}
+
+.iconOrange {
+  background: var(--orange-subtle);
+  color: var(--orange-main);
+}
+
+.channelLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.channelValue {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--blue-navy);
+  word-break: break-all;
+}
+
+/* Feature Highlights Box */
+.reassuranceBox {
+  background: var(--blue-subtle);
+  border: 1px solid rgba(0, 123, 255, 0.15);
+  border-radius: 18px;
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.reassuranceItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.checkIcon {
+  color: var(--blue-electric);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Right Side Form ── */
+.formCard {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 2.75rem 2.5rem;
+  box-shadow: var(--glass-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.formCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue-electric), var(--orange-main));
+}
+
+.formHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.formTitle {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--blue-navy);
+  letter-spacing: -0.02em;
+}
+
+.formDesc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.formLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-navy);
+}
+
+.verifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #059669;
+  background: #D1FAE5;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid #A7F3D0;
+}
+
+.wordCounter {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--blue-subtle);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.wordCounterWarning {
+  color: #DC2626;
+  background: #FEE2E2;
+}
+
+/* Email + Send OTP input group */
+.emailInputGroup {
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.formInput,
+.formSelect,
+.formTextarea {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 27, 94, 0.12);
+  border-radius: 12px;
+  outline: none;
+  transition: var(--ease-smooth);
+}
+
+.formInput:focus,
+.formSelect:focus,
+.formTextarea:focus {
+  border-color: var(--blue-electric);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+  background: #ffffff;
+}
+
+.formInput::placeholder,
+.formTextarea::placeholder {
+  color: var(--text-muted);
+}
+
+.formTextarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* OTP Action Buttons */
+.sendOtpBtn {
+  padding: 0 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--blue-electric);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--ease-smooth);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.sendOtpBtn:hover:not(:disabled) {
+  background: var(--blue-deep);
+  transform: translateY(-1px);
+}
+
+.sendOtpBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* OTP Box Container */
+.otpBox {
+  margin-top: 0.75rem;
+  padding: 1.25rem;
+  background: rgba(0, 123, 255, 0.04);
+  border: 1.5px dashed rgba(0, 123, 255, 0.25);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.otpHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.otpHint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.otpDemoNotice {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--orange-main);
+  background: var(--orange-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 152, 0, 0.25);
+}
+
+.otpRow {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.otpInput {
+  flex: 1;
+  letter-spacing: 0.25em;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 27, 94, 0.15);
+  background: #ffffff;
+  outline: none;
+}
+
+.otpInput:focus {
+  border-color: var(--blue-electric);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.verifyOtpBtn {
+  padding: 0 1.35rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #10B981, #059669);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.verifyOtpBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.resendBtn {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--blue-electric);
+  background: none;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.resendBtn:hover {
+  color: var(--blue-deep);
+}
+
+.errorText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #DC2626;
+  margin-top: 0.25rem;
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-electric) 0%, var(--blue-deep) 100%);
+  border: none;
+  border-radius: 9999px;
+  box-shadow: var(--glass-shadow-blue);
+  cursor: pointer;
+  transition: var(--ease-smooth);
+  margin-top: 0.5rem;
+}
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -4px rgba(0, 123, 255, 0.45);
+  background: linear-gradient(135deg, #0d85ff 0%, #0045d8 100%);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.successMessage {
+  padding: 1.5rem 1.75rem;
+  background: #ECFDF5;
+  border: 1px solid #10B981;
+  border-radius: 16px;
+  color: #065F46;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 980px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .contactHero {
+    padding: 3.5rem 0 2rem 0;
+  }
+
+  .contactHeading {
+    font-size: clamp(1.75rem, 6.5vw, 2.3rem);
+  }
+
+  .formCard {
+    padding: 2rem 1.35rem;
+    border-radius: 20px;
+  }
+
+  .emailInputGroup {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sendOtpBtn {
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .otpRow {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .verifyOtpBtn {
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .formTitle {
+    font-size: 1.25rem;
+  }
+
+  .submitBtn {
+    font-size: 0.9375rem;
+    padding: 0.85rem 1.5rem;
+  }
+}
