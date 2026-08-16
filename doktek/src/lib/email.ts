@@ -8,24 +8,13 @@ function getTransporter() {
     return null;
   }
 
-  if (user.endsWith("@gmail.com")) {
-    return nodemailer.createTransport({
-      service: "gmail",
-      auth: { user, pass },
-      tls: { rejectUnauthorized: false },
-    });
-  }
-
-  const host = process.env.EMAIL_HOST || "smtp.gmail.com";
-  const port = parseInt(process.env.EMAIL_PORT || "465", 10);
-  const secure = process.env.EMAIL_SECURE === "true" || port === 465;
-
   return nodemailer.createTransport({
-    host,
-    port,
-    secure,
+    service: "gmail",
     auth: { user, pass },
     tls: { rejectUnauthorized: false },
+    connectionTimeout: 8000,
+    greetingTimeout: 5000,
+    socketTimeout: 10000,
   });
 }
 

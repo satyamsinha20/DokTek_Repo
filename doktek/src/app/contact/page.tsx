@@ -64,20 +64,26 @@ export default function ContactPage() {
         body: JSON.stringify({ email: formData.email, name: formData.name }),
       });
 
-      const data = await res.json();
+      let data: any = {};
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        console.error("Non-JSON response received:", parseErr);
+      }
 
-      if (data.success) {
+      if (res.ok && data.success) {
         setOtpSent(true);
         setUserOtp("");
         if (data.demoOtp) {
           setDemoOtp(data.demoOtp);
         }
       } else {
-        setValidationError(data.error || "Failed to send OTP. Please try again.");
+        const errorMsg = data.error || (res.status === 429 ? "Your limit exceeded" : "Failed to send OTP. Please try again.");
+        setValidationError(errorMsg);
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error sending OTP:", err);
-      setValidationError("Could not connect to the backend server. Please ensure backend is running.");
+      setValidationError(err.message || "Failed to send OTP. Please check your network connection.");
     } finally {
       setLoading(false);
     }
@@ -100,9 +106,14 @@ export default function ContactPage() {
         body: JSON.stringify({ email: formData.email, otp: userOtp }),
       });
 
-      const data = await res.json();
+      let data: any = {};
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        console.error("Non-JSON response received:", parseErr);
+      }
 
-      if (data.success && data.verified) {
+      if (res.ok && data.success && data.verified) {
         setIsVerified(true);
         setOtpSent(false);
         setVerificationToken(data.token || "");
@@ -111,7 +122,7 @@ export default function ContactPage() {
       } else {
         setOtpError(data.error || "Incorrect OTP code. Please try again.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error verifying OTP:", err);
       setOtpError("Verification request failed. Please check network connection.");
     } finally {
@@ -141,16 +152,21 @@ export default function ContactPage() {
         }),
       });
 
-      const data = await res.json();
+      let data: any = {};
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        console.error("Non-JSON response received:", parseErr);
+      }
 
-      if (data.success) {
+      if (res.ok && data.success) {
         setSubmitted(true);
       } else {
         setValidationError(data.error || "Failed to submit inquiry.");
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error("Error submitting inquiry:", err);
-      setValidationError("Failed to connect to backend server.");
+      setValidationError(err.message || "Failed to submit inquiry.");
     } finally {
       setLoading(false);
     }
