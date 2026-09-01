@@ -87,7 +87,7 @@ export default function Footer() {
 
               {/* Email */}
               <a
-                href="mailto:skumarsinha1979@gmail.com"
+                href="mailto:doktek2026@gmail.com"
                 className={styles.socialIconBtn}
                 aria-label="Email DokTek"
               >
@@ -137,11 +137,11 @@ export default function Footer() {
             <h4 className={styles.colHeading}>Contact</h4>
             <div className={styles.contactInfo}>
               <a
-                href="mailto:skumarsinha1979@gmail.com"
+                href="mailto:doktek2026@gmail.com"
                 className={styles.contactEmailLink}
               >
                 <Mail size={14} />
-                <span>skumarsinha1979@gmail.com</span>
+                <span>doktek2026@gmail.com</span>
               </a>
               <div className={styles.contactBadge}>
                 <span>India &bull; Global Delivery</span>

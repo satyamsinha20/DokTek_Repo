@@ -202,7 +202,7 @@ export default function ContactPage() {
               <div className={styles.contactChannels}>
                 {/* Email Channel */}
                 <a
-                  href="mailto:skumarsinha1979@gmail.com"
+                  href="mailto:doktek2026@gmail.com"
                   className={styles.channelItem}
                 >
                   <div className={`${styles.channelIconWrap} ${styles.iconBlue}`}>
@@ -210,7 +210,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <span className={styles.channelLabel}>Email Us Directly</span>
-                    <p className={styles.channelValue}>skumarsinha1979@gmail.com</p>
+                    <p className={styles.channelValue}>doktek2026@gmail.com</p>
                   </div>
                 </a>
 

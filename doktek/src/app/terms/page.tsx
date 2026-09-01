@@ -98,10 +98,10 @@ export default function TermsPage() {
                 <p>
                   Email:{" "}
                   <a
-                    href="mailto:skumarsinha1979@gmail.com"
+                    href="mailto:doktek2026@gmail.com"
                     className={styles.contactEmailLink}
                   >
-                    skumarsinha1979@gmail.com
+                    doktek2026@gmail.com
                   </a>
                 </p>
                 <p>Location: India (Global Delivery)</p>

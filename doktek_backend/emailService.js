@@ -169,7 +169,7 @@ async function sendClientThankYouEmail(data) {
     </div>
     <div class="footer">
       DokTek — Software Development, Start to Finish.<br>
-      Direct Email: <a href="mailto:skumarsinha1979@gmail.com" style="color: #007BFF; text-decoration: none;">skumarsinha1979@gmail.com</a>
+      Direct Email: <a href="mailto:doktek2026@gmail.com" style="color: #007BFF; text-decoration: none;">doktek2026@gmail.com</a>
     </div>
   </div>
 </body>
@@ -201,7 +201,7 @@ async function sendClientThankYouEmail(data) {
 async function sendAdminNotificationEmail(data) {
   const transporter = getTransporter();
   const { name, email, service, message } = data;
-  const adminEmail = process.env.ADMIN_EMAIL || "skumarsinha1979@gmail.com";
+  const adminEmail = process.env.ADMIN_EMAIL || "doktek2026@gmail.com";
 
   const html = `
 <!DOCTYPE html>
