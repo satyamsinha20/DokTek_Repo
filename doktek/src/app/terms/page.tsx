@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import {
+  SITE_EMAIL,
+  buildPageMetadata,
+  getBreadcrumbSchema,
+} from "@/lib/seo";
 import styles from "../legal.module.css";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions — DokTek",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms & Conditions",
   description:
-    "Read the terms and conditions governing the software development, consulting, and digital engineering services provided by DokTek.",
-};
+    "Read the terms and conditions governing the software development, consulting, website content, and digital engineering services provided by DokTek.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <div className={styles.legalPage}>
+    <div className={styles.legalPage} data-no-ads="true">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms & Conditions", path: "/terms" },
+        ])}
+      />
       <Navbar />
 
       <header className={styles.legalHero}>
@@ -22,7 +34,7 @@ export default function TermsPage() {
             LEGAL AGREEMENT
           </div>
           <h1 className={styles.legalHeading}>Terms &amp; Conditions</h1>
-          <p className={styles.legalMeta}>Last updated: August 2026</p>
+          <p className={styles.legalMeta}>Last updated: December 24, 2026</p>
         </div>
       </header>
 
@@ -79,7 +91,16 @@ export default function TermsPage() {
 
             <section className={styles.legalSection}>
               <h2 className={styles.sectionTitle}>
-                <span className={styles.sectionTitleNumber}>06.</span> Limitation of Liability
+                <span className={styles.sectionTitleNumber}>06.</span> Informational Content Disclaimer
+              </h2>
+              <p>
+                Technical articles, cost ranges, and architecture guides published on DokTek&apos;s blog are provided for educational and informational purposes. Indicative price ranges and architectural comparisons should be evaluated against your specific project requirements before making purchasing or engineering commitments.
+              </p>
+            </section>
+
+            <section className={styles.legalSection}>
+              <h2 className={styles.sectionTitle}>
+                <span className={styles.sectionTitleNumber}>07.</span> Limitation of Liability
               </h2>
               <p>
                 In no event shall DokTek be liable for any indirect, incidental, or consequential damages resulting from third-party server downtime, third-party API changes, or unauthorized modifications made to the codebase by external parties.
@@ -88,7 +109,7 @@ export default function TermsPage() {
 
             <section className={styles.legalSection}>
               <h2 className={styles.sectionTitle}>
-                <span className={styles.sectionTitleNumber}>07.</span> Contact Information
+                <span className={styles.sectionTitleNumber}>08.</span> Contact Information
               </h2>
               <p>
                 For questions regarding contracts, service agreements, or these Terms &amp; Conditions, please contact:
@@ -98,10 +119,10 @@ export default function TermsPage() {
                 <p>
                   Email:{" "}
                   <a
-                    href="mailto:doktek2026@gmail.com"
+                    href={`mailto:${SITE_EMAIL}`}
                     className={styles.contactEmailLink}
                   >
-                    doktek2026@gmail.com
+                    {SITE_EMAIL}
                   </a>
                 </p>
                 <p>Location: India (Global Delivery)</p>

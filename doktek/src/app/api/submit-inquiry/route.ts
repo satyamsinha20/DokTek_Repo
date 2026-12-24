@@ -7,7 +7,7 @@ import { sendClientThankYouEmail, sendAdminNotificationEmail } from "@/lib/email
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, service, message, token } = body;
+    const { name, email, service, message } = body;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -34,8 +34,8 @@ export async function POST(req: Request) {
           { status: 429 }
         );
       }
-    } catch (dbErr: any) {
-      console.warn("DB limit check skipped:", dbErr.message);
+    } catch (dbErr: unknown) {
+      console.warn("DB limit check skipped:", dbErr instanceof Error ? dbErr.message : dbErr);
     }
 
     // 2. Check OTP verification
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       success: true,
       message: "Your inquiry has been submitted and confirmation emails dispatched!",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("❌ Error in /api/submit-inquiry:", error);
     return NextResponse.json(
       { success: false, error: "Failed to submit inquiry." },

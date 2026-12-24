@@ -1,22 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import styles from "./Navbar.module.css";
 
 const navItems = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
-  { label: "About", href: "/#about" },
+  { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState("Home");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,9 +29,14 @@ export default function Navbar() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const isRouteActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
@@ -48,13 +55,13 @@ export default function Navbar() {
         <nav aria-label="Main Navigation">
           <ul className={styles.navLinks}>
             {navItems.map((item) => {
-              const isActive = activeItem === item.label;
+              const isActive = isRouteActive(item.href);
               return (
                 <li key={item.label} className={styles.navItem}>
                   <Link
                     href={item.href}
                     className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
-                    onClick={() => setActiveItem(item.label)}
+                    aria-current={isActive ? "page" : undefined}
                   >
                     {item.label}
                   </Link>
@@ -76,6 +83,7 @@ export default function Navbar() {
             className={styles.mobileToggle}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -90,10 +98,7 @@ export default function Navbar() {
               key={item.label}
               href={item.href}
               className={styles.mobileNavLink}
-              onClick={() => {
-                setActiveItem(item.label);
-                setMobileOpen(false);
-              }}
+              onClick={() => setMobileOpen(false)}
             >
               <span>{item.label}</span>
               <ArrowUpRight size={16} opacity={0.6} />

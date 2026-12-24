@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Zap, Headphones, TrendingUp, ArrowRight } from "lucide-react";
+import { Zap, Headphones, TrendingUp } from "lucide-react";
 import styles from "./Hero.module.css";
 
 const tags = [
@@ -19,9 +19,11 @@ export default function Hero() {
           {/* ── LEFT — Image Visual ── */}
           <div className={styles.heroImage}>
             <div className={styles.heroImageWrapper}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://res.cloudinary.com/dyzqidpfx/image/upload/v1786800873/hero-visual_bvg3di.jpg"
                 alt="DokTek Digital Solutions — Laptop and Mobile Dashboard UI"
+                fetchPriority="high"
               />
             </div>
 

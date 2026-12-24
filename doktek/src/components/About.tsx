@@ -77,7 +77,7 @@ export default function About() {
             </div>
 
             {/* Button */}
-            <Link href="#services" className={styles.aboutBtn} id="about-more-btn">
+            <Link href="/about" className={styles.aboutBtn} id="about-more-btn">
               <span>More About DokTek</span>
               <ArrowRight size={16} strokeWidth={2.4} />
             </Link>

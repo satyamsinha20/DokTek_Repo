@@ -3,24 +3,28 @@ import { Mail } from "lucide-react";
 import styles from "./Footer.module.css";
 
 const companyLinks = [
-  { label: "About Us", href: "/#about" },
-  { label: "Services", href: "/#services" },
+  { label: "About Us", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog & Guides", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
 const serviceLinks = [
-  { label: "Web Development", href: "#services" },
-  { label: "App Development", href: "#services" },
-  { label: "E-Commerce", href: "#services" },
-  { label: "Custom Software", href: "#services" },
-  { label: "AI & Automation", href: "#services" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "Mobile App Development", href: "/services/mobile-app-development" },
+  { label: "E-Commerce", href: "/services/ecommerce" },
+  { label: "Custom Software", href: "/services/custom-software" },
+  { label: "AI & Automation", href: "/services/ai-automation" },
+  { label: "SaaS Development", href: "/services/saas-development" },
 ];
 
 const exploreLinks = [
-  { label: "Solutions", href: "#solutions" },
-  { label: "Technologies", href: "#technology" },
-  { label: "Case Studies", href: "#work" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Solutions", href: "/#solutions" },
+  { label: "Technologies", href: "/#technology" },
+  { label: "Engineering Blog", href: "/blog" },
+  { label: "Case Studies", href: "/case-studies" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function Footer() {
@@ -40,11 +44,12 @@ export default function Footer() {
               />
             </Link>
             <p className={styles.brandDesc}>
-              Modern software development, web, mobile, custom platforms, and AI
-              solutions engineered to move your business forward.
+              Modern software development, web, mobile, custom platforms, AI
+              solutions, and practical engineering guides built to move your
+              business forward.
             </p>
 
-            {/* Social Icons (Clean Inline SVGs) */}
+            {/* Verified Social & Direct Contact Icons Only (No placeholder '#' links) */}
             <div className={styles.socialRow}>
               {/* LinkedIn */}
               <a
@@ -52,36 +57,12 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.socialIconBtn}
-                aria-label="LinkedIn"
+                aria-label="DokTek on LinkedIn"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
                   <rect x="2" y="9" width="4" height="12" />
                   <circle cx="4" cy="4" r="2" />
-                </svg>
-              </a>
-
-              {/* Twitter / X */}
-              <a
-                href="#"
-                className={styles.socialIconBtn}
-                aria-label="Twitter / X"
-              >
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="#"
-                className={styles.socialIconBtn}
-                aria-label="Instagram"
-              >
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
               </a>
 
@@ -164,6 +145,10 @@ export default function Footer() {
             <span className={styles.legalDivider}>&bull;</span>
             <Link href="/terms" className={styles.legalLink}>
               Terms &amp; Conditions
+            </Link>
+            <span className={styles.legalDivider}>&bull;</span>
+            <Link href="/sitemap.xml" className={styles.legalLink}>
+              Sitemap
             </Link>
           </div>
         </div>

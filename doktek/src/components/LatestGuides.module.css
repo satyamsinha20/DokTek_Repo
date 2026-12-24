@@ -1,0 +1,198 @@
+.guidesSection {
+  position: relative;
+  width: 100%;
+  padding: 4.75rem 0;
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 2.75rem auto;
+  position: relative;
+  z-index: 1;
+}
+
+.guidesLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-electric);
+  background: var(--blue-subtle);
+  border: 1px solid rgba(0, 123, 255, 0.2);
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
+}
+
+.guidesDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue-electric);
+  flex-shrink: 0;
+}
+
+.guidesHeading {
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--blue-navy);
+  margin-bottom: 1.25rem;
+}
+
+.guidesHeading span {
+  color: var(--blue-electric);
+}
+
+.guidesSub {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.guidesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.guideCard {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  box-shadow: var(--glass-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: var(--ease-smooth);
+}
+
+.guideCard:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 123, 255, 0.26);
+  box-shadow: var(--glass-shadow-md);
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.categoryPill {
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--orange-deep);
+  background: var(--orange-subtle);
+  border: 1px solid rgba(255, 152, 0, 0.25);
+}
+
+.readTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.guideTitle {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--blue-navy);
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+.guideExcerpt {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.readLink {
+  margin-top: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--blue-electric);
+  width: fit-content;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.readLink:hover {
+  gap: 0.65rem;
+  color: var(--blue-deep);
+}
+
+.guidesFooter {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.allGuidesBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.1rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--blue-electric) 0%, var(--blue-deep) 100%);
+  box-shadow: var(--glass-shadow-blue);
+  transition: var(--ease-smooth);
+}
+
+.allGuidesBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(0, 123, 255, 0.42);
+}
+
+@media (max-width: 1024px) {
+  .guidesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .guidesSection {
+    padding: 3.75rem 0;
+  }
+
+  .guidesHeading {
+    font-size: clamp(1.75rem, 6.5vw, 2.2rem);
+  }
+
+  .guidesSub {
+    font-size: 0.9375rem;
+  }
+
+  .allGuidesBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

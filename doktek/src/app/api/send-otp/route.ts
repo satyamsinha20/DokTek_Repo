@@ -34,8 +34,8 @@ export async function POST(req: Request) {
           { status: 429 }
         );
       }
-    } catch (dbErr: any) {
-      console.warn("DB rate check skipped:", dbErr.message);
+    } catch (dbErr: unknown) {
+      console.warn("DB rate check skipped:", dbErr instanceof Error ? dbErr.message : dbErr);
     }
 
     // 3. Generate 6-digit OTP
@@ -50,8 +50,8 @@ export async function POST(req: Request) {
         verified: false,
         expiresAt,
       });
-    } catch (dbErr: any) {
-      console.warn("Failed to persist OTP:", dbErr.message);
+    } catch (dbErr: unknown) {
+      console.warn("Failed to persist OTP:", dbErr instanceof Error ? dbErr.message : dbErr);
     }
 
     // 5. Send Email
@@ -63,12 +63,13 @@ export async function POST(req: Request) {
       simulated: !!emailResult.simulated,
       demoOtp: emailResult.simulated ? otp : undefined,
     });
-  } catch (error: any) {
-    console.error("❌ Error in /api/send-otp:", error.message || error);
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("❌ Error in /api/send-otp:", message);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || "Failed to send OTP. Please check email credentials.",
+        error: message || "Failed to send OTP. Please check email credentials.",
       },
       { status: 500 }
     );

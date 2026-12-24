@@ -67,7 +67,7 @@ export async function POST(req: Request) {
       message: "Email verified successfully!",
       token,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("❌ Error in /api/verify-otp:", error);
     return NextResponse.json(
       { success: false, error: "OTP verification failed." },

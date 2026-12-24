@@ -64,7 +64,7 @@ export default function ContactPage() {
         body: JSON.stringify({ email: formData.email, name: formData.name }),
       });
 
-      let data: any = {};
+      let data: { success?: boolean; demoOtp?: string; error?: string } = {};
       try {
         data = await res.json();
       } catch (parseErr) {
@@ -81,9 +81,13 @@ export default function ContactPage() {
         const errorMsg = data.error || (res.status === 429 ? "Your limit exceeded" : "Failed to send OTP. Please try again.");
         setValidationError(errorMsg);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error sending OTP:", err);
-      setValidationError(err.message || "Failed to send OTP. Please check your network connection.");
+      setValidationError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send OTP. Please check your network connection."
+      );
     } finally {
       setLoading(false);
     }
@@ -106,7 +110,7 @@ export default function ContactPage() {
         body: JSON.stringify({ email: formData.email, otp: userOtp }),
       });
 
-      let data: any = {};
+      let data: { success?: boolean; verified?: boolean; token?: string; error?: string } = {};
       try {
         data = await res.json();
       } catch (parseErr) {
@@ -122,7 +126,7 @@ export default function ContactPage() {
       } else {
         setOtpError(data.error || "Incorrect OTP code. Please try again.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error verifying OTP:", err);
       setOtpError("Verification request failed. Please check network connection.");
     } finally {
@@ -152,7 +156,7 @@ export default function ContactPage() {
         }),
       });
 
-      let data: any = {};
+      let data: { success?: boolean; error?: string } = {};
       try {
         data = await res.json();
       } catch (parseErr) {
@@ -164,9 +168,9 @@ export default function ContactPage() {
       } else {
         setValidationError(data.error || "Failed to submit inquiry.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error submitting inquiry:", err);
-      setValidationError(err.message || "Failed to submit inquiry.");
+      setValidationError(err instanceof Error ? err.message : "Failed to submit inquiry.");
     } finally {
       setLoading(false);
     }
